@@ -1,0 +1,29 @@
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_SERVER_URL: http://localhost:3001
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_USER: saloon
+      DB_PASSWORD: saloon
+      DB_NAME: salonDB
+      DB_CLUSTER: salooncluster.dsclgcs.mongodb.net
+networks:
+  app-network:
+    driver: bridge
